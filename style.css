@@ -1,0 +1,976 @@
+/* ==========================================================
+   GyanClick! Student Learning Resource Platform
+   ========================================================== */
+
+/* ---------- 1. Colour and size variables ---------- */
+:root {
+  --desk: #dbe6f1;
+  --paper: #f7fbff;
+  --line: #cfe2f3;
+  --ink: #15213b;
+  --muted: #4a5873;
+  --crimson: #d9363e;
+  --crimson-dark: #a8242b;
+  --marigold: #f5b82e;
+  --pine: #1f6f5c;
+  --royal: #2f4fa3;
+  --chit-yellow: #fff1b8;
+  --chit-green: #d8f0e8;
+
+  --font-body: "Segoe UI", Verdana, Tahoma, sans-serif;
+  --font-title: Georgia, "Times New Roman", serif;
+  --font-hand: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+}
+
+/* ---------- 2. Basic reset ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 1rem;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  background: var(--desk);
+}
+
+img,
+video {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+}
+
+h1, h2, h3, p {
+  margin: 0;
+}
+
+a {
+  color: var(--royal);
+}
+
+:focus-visible {
+  outline: 3px solid var(--crimson);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  background: var(--ink);
+  color: #fff;
+  padding: 0.5rem 1rem;
+  z-index: 10;
+}
+
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* ---------- 3. The notebook sheet ---------- */
+.sheet {
+  max-width: 1200px;
+  margin: 1.5rem auto;
+  padding: 1.5rem 2rem 1rem 5rem;
+  position: relative;
+  background-color: var(--paper);
+  /* ruled lines like a copy */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    var(--line) 31px,
+    var(--line) 32px
+  );
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 8px 8px 0 rgba(21, 33, 59, 0.25);
+}
+
+/* red margin line */
+.sheet::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 3.5rem;
+  width: 3px;
+  background: var(--crimson);
+  opacity: 0.55;
+}
+
+/* punched holes */
+.sheet::after {
+  content: "";
+  position: absolute;
+  top: 2rem;
+  bottom: 2rem;
+  left: 1rem;
+  width: 1.1rem;
+  background-image: radial-gradient(circle, var(--desk) 0 55%, var(--ink) 58% 70%, transparent 72%);
+  background-size: 1.1rem 6rem;
+  background-repeat: repeat-y;
+}
+
+/* ---------- 4. Header and navigation (Flexbox) ---------- */
+.site-header {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding-bottom: 0;
+}
+
+.brand {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 1rem;
+}
+
+.brand-name {
+  font-family: var(--font-title);
+  font-size: 2.6rem;
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+  color: var(--crimson-dark);
+}
+
+.brand-tagline {
+  font-family: var(--font-hand);
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.tabs ul {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: flex-end;
+  gap: 0.4rem;
+  list-style: none;
+  border-bottom: 3px solid var(--ink);
+}
+
+.tabs a {
+  display: block;
+  padding: 0.55rem 1.1rem 0.45rem;
+  text-decoration: none;
+  font-weight: 600;
+  color: var(--ink);
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  border-top-width: 6px;
+  transition: transform 0.2s, background 0.2s;
+}
+
+/* each tab gets its own colour, like coloured index tabs */
+.tabs li:nth-child(1) a { border-top-color: var(--crimson); }
+.tabs li:nth-child(2) a { border-top-color: var(--royal); }
+.tabs li:nth-child(3) a { border-top-color: var(--pine); }
+.tabs li:nth-child(4) a { border-top-color: var(--marigold); }
+.tabs li:nth-child(5) a { border-top-color: var(--crimson); }
+.tabs li:nth-child(6) a { border-top-color: var(--royal); }
+
+.tabs a:hover,
+.tabs a:focus-visible {
+  transform: translateY(-4px);
+  background: var(--chit-yellow);
+}
+
+/* ---------- 5. Page layout: main + sidebar (CSS Grid) ---------- */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  grid-template-areas: "content sidebar";
+  gap: 2rem;
+  margin-top: 1.75rem;
+}
+
+.content {
+  grid-area: content;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.sidebar {
+  grid-area: sidebar;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  align-self: start;
+  position: sticky;
+  top: 1rem;
+}
+
+/* ---------- 6. Shared text styles ---------- */
+.section-title {
+  font-family: var(--font-title);
+  font-size: 1.9rem;
+  line-height: 1.2;
+  text-decoration: underline wavy var(--marigold);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 8px;
+}
+
+.section-intro {
+  margin-top: 0.8rem;
+  margin-bottom: 1.25rem;
+  color: var(--muted);
+}
+
+h3 {
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+  line-height: 1.3;
+}
+
+.text-link {
+  font-weight: 600;
+}
+
+.text-link:hover {
+  color: var(--crimson);
+}
+
+/* ---------- 7. Hero ---------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  align-items: center;
+  gap: 2rem;
+}
+
+.hero h2 {
+  font-family: var(--font-title);
+  font-size: 2.4rem;
+  line-height: 1.2;
+}
+
+.hero p {
+  margin-top: 1rem;
+  max-width: 52ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 1.5rem;
+  list-style: none;
+}
+
+.hero-image {
+  width: 100%;
+  border: 2px solid var(--ink);
+  border-radius: 20px;
+  background: #e6f0fa;
+}
+
+.btn {
+  display: inline-block;
+  padding: 0.7rem 1.3rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-main {
+  background: var(--crimson);
+  color: #fff;
+}
+
+.btn-plain {
+  background: #fff;
+  color: var(--ink);
+}
+
+.btn:hover,
+.btn:focus-visible {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* ---------- 8. Subjects (CSS Grid with spanning) ---------- */
+.subject-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+}
+
+.subject-card {
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 5px 5px 0 var(--ink);
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.subject-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 var(--ink);
+}
+
+/* the first card is wider: it spans two columns */
+.subject-card.featured,
+.subject-card.wide {
+  grid-column: span 2;
+}
+
+.subject-card img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-bottom: 2px solid var(--ink);
+}
+
+.subject-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 1rem 1.1rem 1.2rem;
+  flex: 1;
+}
+
+.subject-body ul {
+  padding-left: 1.2rem;
+  font-size: 0.95rem;
+}
+
+.subject-body .text-link {
+  margin-top: auto;
+}
+
+/* ---------- 9. Study notes ---------- */
+.notes-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.note {
+  flex: 1 1 280px;
+  padding: 1.1rem 1.3rem;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-left: 8px solid var(--pine);
+  border-radius: 6px;
+}
+
+.note:nth-child(2) {
+  border-left-color: var(--royal);
+}
+
+.note h3 {
+  margin-bottom: 0.5rem;
+}
+
+.note ol,
+.note ul {
+  margin-top: 0.7rem;
+  padding-left: 1.3rem;
+}
+
+.note li + li {
+  margin-top: 0.35rem;
+}
+
+.schedule {
+  margin: 1.5rem 0 0;
+  padding: 0.8rem;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+.schedule img {
+  width: 100%;
+  margin: 0 auto;
+}
+
+.schedule figcaption,
+.media-box figcaption {
+  margin-top: 0.7rem;
+  font-size: 0.92rem;
+  color: var(--muted);
+  font-style: italic;
+}
+
+/* ---------- 10. Video and audio ---------- */
+.media-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 1.25rem;
+}
+
+.media-box {
+  margin: 0;
+  padding: 0.9rem;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+.media-row > figure.media-box {
+  flex: 2 1 340px;
+}
+
+.media-row > .audio-box {
+  flex: 1 1 240px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.8rem;
+  background: var(--chit-green);
+}
+
+.media-box video {
+  width: 100%;
+  border-radius: 4px;
+  background: #000;
+}
+
+audio {
+  width: 100%;
+}
+
+/* ---------- 11. Recall chits (flashcards, CSS only) ---------- */
+.chits {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.5rem;
+}
+
+.chit {
+  position: relative;
+  width: 220px;
+  height: 160px;
+  perspective: 900px;
+  transform: rotate(-2deg);
+  transition: transform 0.2s;
+}
+
+.chit:nth-child(even) {
+  transform: rotate(1.8deg);
+}
+
+.chit:nth-child(3n) {
+  transform: rotate(-0.8deg);
+}
+
+.chit:hover {
+  transform: rotate(0deg) scale(1.04);
+}
+
+/* the real checkbox stays in the page for keyboard users, but is hidden */
+.chit-toggle {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.chit-label {
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.chit-inner {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s;
+}
+
+.chit-toggle:checked + .chit-label .chit-inner {
+  transform: rotateY(180deg);
+}
+
+.chit-toggle:focus-visible + .chit-label {
+  outline: 3px solid var(--crimson);
+  outline-offset: 4px;
+}
+
+.chit-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  text-align: center;
+  font-family: var(--font-hand);
+  font-size: 1.08rem;
+  line-height: 1.4;
+  border: 2px solid var(--ink);
+  border-radius: 4px;
+  box-shadow: 4px 4px 0 var(--ink);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.chit-front {
+  background: var(--chit-yellow);
+}
+
+/* tape strip on the front of every chit */
+.chit-front::before {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  width: 56px;
+  height: 18px;
+  margin-left: -28px;
+  background: rgba(217, 54, 62, 0.55);
+}
+
+.chit-back {
+  background: var(--chit-green);
+  transform: rotateY(180deg);
+  font-weight: 700;
+}
+
+.chit-back code {
+  font-family: Consolas, Menlo, monospace;
+  background: #fff;
+  padding: 0 0.3rem;
+  border-radius: 3px;
+}
+
+/* ---------- 12. Resources ---------- */
+.resource-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+}
+
+.resource-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.9rem 1rem;
+  background: #fff;
+  border: 2px dashed var(--ink);
+  border-radius: 6px;
+  transition: background 0.2s;
+}
+
+.resource-list li:hover {
+  background: var(--chit-yellow);
+}
+
+.resource-list a {
+  font-weight: 700;
+}
+
+.resource-list span {
+  font-size: 0.92rem;
+  color: var(--muted);
+}
+
+/* ---------- 13. Sidebar cards ---------- */
+.side-card {
+  padding: 1rem 1.1rem 1.1rem;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.side-card h2 {
+  font-family: var(--font-title);
+  font-size: 1.2rem;
+  margin-bottom: 0.6rem;
+}
+
+.side-card ul {
+  list-style: none;
+}
+
+.side-card li + li {
+  margin-top: 0.5rem;
+}
+
+.notice {
+  background: var(--chit-yellow);
+}
+
+.checklist li {
+  position: relative;
+  padding-left: 1.7rem;
+}
+
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35rem;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 3px;
+  background: #fff;
+}
+
+.tip {
+  background: var(--chit-green);
+}
+
+.tip p {
+  font-family: var(--font-hand);
+}
+
+/* ---------- 14. Footer (Grid) ---------- */
+.site-footer {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 1.5rem;
+  margin-top: 3rem;
+  padding: 1.5rem 0 0.5rem;
+  border-top: 3px solid var(--ink);
+}
+
+.site-footer h2 {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  margin-bottom: 0.5rem;
+}
+
+.site-footer ul {
+  list-style: none;
+}
+
+.site-footer li + li {
+  margin-top: 0.3rem;
+}
+
+.site-footer a:hover {
+  color: var(--crimson);
+}
+
+.footer-note {
+  grid-column: 1 / -1;
+  padding-top: 0.8rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+/* ==========================================================
+   15. RESPONSIVE DESIGN (media queries)
+   Desktop: above 900px (the styles above)
+   Tablet:  601px to 900px
+   Mobile:  600px and below
+   ========================================================== */
+
+/* ----- Tablet ----- */
+@media (max-width: 900px) {
+  .sheet {
+    margin: 1rem;
+    padding: 1.25rem 1.25rem 1rem 3.5rem;
+  }
+
+  .sheet::before {
+    left: 2.6rem;
+  }
+
+  .sheet::after {
+    left: 0.6rem;
+  }
+
+  /* sidebar moves under the main content and becomes a row */
+  .page {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "content"
+      "sidebar";
+  }
+
+  .sidebar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    position: static;
+  }
+
+  .side-card {
+    flex: 1 1 220px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+  }
+
+  .hero h2 {
+    font-size: 2rem;
+  }
+
+  /* subjects: two columns, featured card spans both */
+  .subject-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .subject-card.featured {
+    grid-column: span 2;
+  }
+
+  .site-footer {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .footer-about {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ----- Mobile ----- */
+@media (max-width: 600px) {
+  .sheet {
+    margin: 0.5rem;
+    padding: 1rem 0.9rem 0.8rem 1.9rem;
+    border-radius: 4px;
+  }
+
+  .sheet::before {
+    left: 1.4rem;
+  }
+
+  .sheet::after {
+    display: none;
+  }
+
+  .brand {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .brand-name {
+    font-size: 2.1rem;
+  }
+
+  /* navigation becomes a stacked list */
+  .tabs ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.4rem;
+    border-bottom: none;
+  }
+
+  .tabs a {
+    border: 2px solid var(--ink);
+    border-left-width: 8px;
+    border-radius: 6px;
+    padding: 0.6rem 0.9rem;
+  }
+
+  .tabs li:nth-child(1) a { border-left-color: var(--crimson); }
+  .tabs li:nth-child(2) a { border-left-color: var(--royal); }
+  .tabs li:nth-child(3) a { border-left-color: var(--pine); }
+  .tabs li:nth-child(4) a { border-left-color: var(--marigold); }
+  .tabs li:nth-child(5) a { border-left-color: var(--crimson); }
+  .tabs li:nth-child(6) a { border-left-color: var(--royal); }
+
+  .tabs a:hover,
+  .tabs a:focus-visible {
+    transform: translateX(4px);
+  }
+
+  .content {
+    gap: 2.25rem;
+  }
+
+  .hero h2 {
+    font-size: 1.7rem;
+  }
+
+  .section-title {
+    font-size: 1.55rem;
+  }
+
+  .subject-grid,
+  .resource-list {
+    grid-template-columns: 1fr;
+  }
+
+  .subject-card.featured,
+  .subject-card.wide {
+    grid-column: span 1;
+  }
+
+  .subject-card img {
+    height: 140px;
+  }
+
+  .sidebar {
+    flex-direction: column;
+  }
+
+  .chit {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .site-footer {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ---------- 16. Respect people who want less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
+
+
+/* ==========================================================
+   Week 2 additions: course tags, glance list, spanning cards
+   ========================================================== */
+
+/* In the main Subjects grid, the first card and the last card are wider.
+   (Before, this was done with the extra classes "featured" and "wide".) */
+.subject-grid-main .subject-card:first-child,
+.subject-grid-main .subject-card:last-child {
+  grid-column: span 2;
+}
+
+.course-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+}
+
+.tag {
+  padding: 0.1rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--chit-yellow);
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+}
+
+.side-card .glance {
+  padding-left: 1.1rem;
+  list-style: disc;
+}
+
+.total-time {
+  margin-top: 0.8rem;
+  padding-top: 0.6rem;
+  font-weight: 700;
+  border-top: 2px dashed var(--ink);
+}
+
+@media (max-width: 600px) {
+  .subject-grid-main .subject-card:first-child,
+  .subject-grid-main .subject-card:last-child {
+    grid-column: span 1;
+  }
+}
+/* ---------- Workshop: forms, search and page links ---------- */
+.form-page { max-width: 700px; }
+
+.course-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.course-form input,
+.course-form select,
+.course-form textarea,
+.search-form input,
+.search-form select,
+.course-form button,
+.search-form button {
+  font: inherit;
+  padding: 0.5rem 0.7rem;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+.course-form button,
+.search-form button {
+  background: var(--crimson);
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.errors {
+  margin-top: 1rem;
+  padding: 0.8rem 1rem 0.8rem 2rem;
+  background: #fff;
+  border: 2px solid var(--crimson);
+  color: var(--crimson-dark);
+}
+
+.pages {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1.5rem;
+}
+
+.pages a {
+  padding: 0.3rem 0.8rem;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+}
+
+.pages a[aria-current="page"] {
+  background: var(--chit-yellow);
+  font-weight: 700;
+}
